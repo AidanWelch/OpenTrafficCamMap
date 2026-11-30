@@ -6,6 +6,8 @@ A crowdsourced database of 7515 traffic cameras.
 ⚠️ USA.json has had a breaking change as this project is being modernized. ⚠️
 [You can find the previous data in the v1 branch](https://github.com/AidanWelch/OpenTrafficCamMap/tree/v1)
 
+[Static versions are published on a monthly basis to Zenodo](https://zenodo.org/records/24686863)
+
 ## Camera list
 Cameras will be stored in cameras/[Alpha-3 Country Code].json with the following schema.  All information in brackets should be the relevant input.
 The list can be compiled to from transport authority provided lists or it can added to manually.
