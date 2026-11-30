@@ -1,0 +1,29 @@
+{
+    "creators": [
+        {
+            "name": "Welch, Aidan"
+        }
+    ],
+    "title": "OpenTrafficCamMap: dataset of automatically scraped traffic camera stream sources",
+    "access_right": "open",
+    "description": "An open source dataset of traffic camera stream sources.  Automatically scraped."
+    "keywords": [
+        "traffic monitoring",
+        "urban traffic",
+        "road traffic"
+    ],
+    "license": "mit",
+    "upload_type": "dataset",
+    "language": "eng",
+    "communities": [
+        {"identifier": "zenodo"}
+    ],
+    "publication_date": "2020-08-01",
+    "related_identifiers": [
+        {
+            "identifier": "https://github.com/AidanWelch/OpenTrafficCamMap",
+            "relation": "isAlternateIdentifier",
+            "resource_type": "dataset"
+        }
+    ]
+}
