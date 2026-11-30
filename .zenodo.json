@@ -6,7 +6,7 @@
     ],
     "title": "OpenTrafficCamMap: dataset of automatically scraped traffic camera stream sources",
     "access_right": "open",
-    "description": "An open source dataset of traffic camera stream sources.  Automatically scraped."
+    "description": "An open source dataset of traffic camera stream sources.  Automatically scraped.",
     "keywords": [
         "traffic monitoring",
         "urban traffic",
