@@ -1,0 +1,27 @@
+name: Monthly Release
+
+on:
+  workflow_dispatch:
+  schedule:
+  - cron: '0 0 1 * *'
+
+permissions:
+  contents: write
+  
+jobs:
+  collate:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+    - uses: actions/checkout@v4
+    - name: tag name
+      id: tag
+      run: echo "version=$(date +'%Y-%m-%d')" >> $GITHUB_OUTPUT
+    - name: release
+      env:
+        GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      run: |
+        gh release create "${{ steps.tag.outputs.version }}" \
+          --title "${{ steps.tag.outputs.version }}" \
+          --generate-notes
