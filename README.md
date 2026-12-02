@@ -8,6 +8,11 @@ A crowdsourced database of 7515 traffic cameras.
 
 [Static versions are published on a monthly basis to Zenodo](https://zenodo.org/records/24686863)
 
+## Source Quality Commitment
+
+The goal of this project is to provide a reliable and ethical dataset of traffic camera sources.  This means camera streams SHOULD be from official
+government sources.  It also means LLM generated code will not be accepted.
+
 ## Camera list
 Cameras will be stored in cameras/[Alpha-3 Country Code].json with the following schema.  All information in brackets should be the relevant input.
 The list can be compiled to from transport authority provided lists or it can added to manually.
