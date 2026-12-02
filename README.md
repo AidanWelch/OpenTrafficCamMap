@@ -13,21 +13,21 @@ Cameras will be stored in cameras/[Alpha-3 Country Code].json with the following
 The list can be compiled to from transport authority provided lists or it can added to manually.
 ```json
 {
-    "[state or standardized administrative region]": {
-        "[county or standardized regional breakdown, this should not be skipped but if not applicable or unknown use 'other']": [
-            {
+	"[state or standardized administrative region]": {
+		"[county or standardized regional breakdown, this should not be skipped but if not applicable or unknown use 'other']": [
+			{
 				"description": "[address of camera or best description of location]",
 				"direction": "[the cardinal direction the camera is facing, optional, is in the format of 'N', 'NE', 'SW', etc]",
 				"latitude": "[the latitude of the camera]",
 				"longitude": "[the longitude of the camera]",
-                "url": "[url of stream]",
-                "encoding": "[encoding used]",
-                "format": "[the format of the given stream]",
-                "updateRate": "[only relevant on image stream formats, and even then is optional, but provides the rate at which the image provided can be pinged for an update, measured in milliseconds]",
-                "markedForReview": "[bool, should(not is) only be included if true]"
-            }
-        ]
-    }
+				"url": "[url of stream]",
+				"encoding": "[encoding used]",
+				"format": "[the format of the given stream]",
+				"updateRate": "[only relevant on image stream formats, and even then is optional, but provides the rate at which the image provided can be pinged for an update, measured in milliseconds]",
+				"markedForReview": "[bool, should(not is) only be included if true]"
+			}
+		]
+	}
 }
 ```
 
