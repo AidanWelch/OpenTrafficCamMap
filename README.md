@@ -104,3 +104,9 @@ Sources that are simple to pull data from, are of the highest quality, and video
 ## Contribution Tips
 
 [This FHWA site has helpful streaming information.](https://ops.fhwa.dot.gov/publications/fhwahop19037/appb.htm)
+
+## Cool Things Using OpenTrafficCamMap
+
+> If you are working on something using the project please open a pull request or issue to have it included here!
+
+- [FARSEC: A Reproducible Framework for Automatic Real-Time Vehicle Speed Estimation Using Traffic Cameras](https://arxiv.org/abs/2309.14468)
