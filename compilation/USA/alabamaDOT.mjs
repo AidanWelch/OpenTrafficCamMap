@@ -9,15 +9,9 @@ class Camera {
 			this.direction = standardizeDirection( cam.location.direction );
 		}
 
-		if ( cam?.playbackUrls?.hls ) {
-			this.url = cam?.playbackUrls?.hls,
-			this.encoding = 'H.264';
-			this.format = 'M3U8';
-		} else {
-			this.url = cam.snapshotImageUrl;
-			this.encoding = 'JPEG';
-			this.format = 'IMAGE_STREAM';
-		}
+		this.url = cam.snapshotImageUrl;
+		this.encoding = 'JPEG';
+		this.format = 'IMAGE_STREAM';
 	}
 }
 
