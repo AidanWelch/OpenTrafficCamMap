@@ -33,7 +33,7 @@ async function compile () {
 			const { document } = new JSDOM( html ).window;
 			const carousel = document.getElementsByClassName( 'cctvCameraCarousel' );
 			if ( carousel.length === 0 ) {
-				throw new ( `no carousel found for camera ${cam.itemId}, probably ratelimited` );
+				throw new Error( `no carousel found for camera ${cam.itemId}, probably ratelimited` );
 			}
 
 			const titles = carousel[0].getElementsByClassName( 'dirDescHeader' );
