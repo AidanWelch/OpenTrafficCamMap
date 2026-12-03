@@ -1,8 +1,8 @@
 import { JSDOM } from 'jsdom';
 
-// Exceeding 100 http requests in a minute gives the error
+// Even just 60 requests in a minute sometimes gives the error
 // `HTTP request quota exceeded! Maximum admitted 100 per Minute. Please wait before refreshing the page.`
-const BATCH_SIZE = 95;
+const BATCH_SIZE = 50;
 const BATCH_WAIT_TIME = 60 * 1000;
 
 class Camera {
@@ -21,6 +21,8 @@ async function compile () {
 	const data = await ( await fetch( 'https://az511.gov/map/mapIcons/Cameras' ) ).json();
 	const cameras = { other: [] };
 	const promises = [];
+	const count = data['item2'].length;
+	console.info( `Arizona: scraping ${count} cameras, will take at least ${Math.round( ( count/BATCH_SIZE )*BATCH_WAIT_TIME*0.001 )} seconds` );
 	for ( const cam of data['item2'] ) {
 		if ( promises.length >= BATCH_SIZE ) {
 			await Promise.all( promises );
