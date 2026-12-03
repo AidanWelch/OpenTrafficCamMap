@@ -4,21 +4,43 @@ class Camera {
 		this.description = cam.description;
 		this.latitude = cam.location.coordinates.latitude;
 		this.longitude = cam.location.coordinates.longitude;
-        
-		const lastImage = cam.images[cam.images.length - 1];
-		this.url = lastImage.nativeURL;
-		if ( lastImage.type === 'Snapshot' ) {
+
+		let bestImage = null;
+		for ( const image of cam.images ) {
+			if ( image.status !== 'OK' ) {
+				continue;
+			}
+
+			bestImage = bestImage ?? image;
+
+			image.type = image.type.toLowerCase();
+			if ( image.type === 'stream' ) {
+				bestImage = image;
+				break;
+			}
+
+			if ( image.isNative ) {
+				bestImage = image;
+			}
+		}
+
+		if ( bestImage === null ) {
+			throw new Error( 'no valid image' );
+		}
+
+		this.url = bestImage.URL;
+		if ( bestImage.type === 'stream' ) {
+			this.encoding = 'H.264';
+			this.format = 'M3U8';
+		} else {
 			this.encoding = 'JPEG';
 			this.format = 'IMAGE_STREAM';
-		} else {
-			this.encoding = 'H.264';
-		    this.format = 'M3U8';
 		}
 	}
 }
 
 async function compile ( ) {
-	const data = await ( await fetch( 'http://a.cameraservice.goakamai.org/cameras', { headers: { 'X-Icx-Copyright': 'ICxTransportationGroup', 'X-Icx-Ts': Date.now(), 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/121.0.0.0 Safari/537.36', 'Origin': 'http://goakamai.org' } }) ).json();
+	const data = await ( await fetch( 'http://a.cameraservice.goakamai.org/cameras', { headers: { 'X-Icx-Copyright': 'ICxTransportationGroup', 'X-Icx-Ts': Date.now(), 'Origin': 'http://goakamai.org' } }) ).json();
 	const cameras = {};
 
 	for ( const cam of data ) {
@@ -26,7 +48,11 @@ async function compile ( ) {
 			cameras.other = [];
 		}
 
-		cameras.other.push( new Camera( cam ) );
+		try {
+			cameras.other.push( new Camera( cam ) );
+		} catch {
+			// just ignore the camera if there are no ok image sources
+		}
 	}
 
 	return cameras;

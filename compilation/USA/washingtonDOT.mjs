@@ -2,7 +2,7 @@ import standardizeDirection from '../utils/standardizeDirection.cjs';
 
 class Camera {
 	constructor ( cam ) {
-		if ( cam.attributes.CompassDirection !== null ) {
+		if ( cam.attributes.CompassDirection !== null && cam.attributes.CompassDirection !== 'B' && cam.attributes.CompassDirection !== 'O' ) {
 			this.direction = standardizeDirection( cam.attributes.CompassDirection );
 		}
 
@@ -10,7 +10,7 @@ class Camera {
 		this.latitude = convertLatitude( cam.geometry.y );
 		this.longitude = convertLongitude( cam.geometry.x );
 		this.url = cam.attributes.ImageURL;
-		this.encoding = 'JPG';
+		this.encoding = 'JPEG';
 		this.format = 'IMAGE_STREAM';
 	}
 }
