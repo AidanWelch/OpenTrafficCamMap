@@ -1,117 +1,61 @@
-import standardizeDirection from '../utils/standardizeDirection.cjs';
+import { JSDOM } from 'jsdom';
 
-const postData = `
-{
-    "draw":1,
-    "columns":[
-       {
-          "data":"sortId",
-          "name":"sortId",
-          "searchable":true,
-          "orderable":true,
-          "search":{
-             "value":"",
-             "regex":false
-          },
-          "visible":false,
-          "isUtcDate":false,
-          "isCollection":false
-       },
-       {
-          "data":"cityName",
-          "name":"cityName",
-          "searchable":true,
-          "orderable":true,
-          "search":{
-             "value":"",
-             "regex":false
-          },
-          "visible":false,
-          "isUtcDate":false,
-          "isCollection":false
-       },
-       {
-          "data":"roadway",
-          "name":"roadway",
-          "searchable":true,
-          "orderable":true,
-          "search":{
-             "value":"",
-             "regex":false
-          },
-          "visible":false,
-          "isUtcDate":false,
-          "isCollection":false
-       },
-       {
-          "data":3,
-          "name":"",
-          "searchable":false,
-          "orderable":false,
-          "search":{
-             "value":"",
-             "regex":false
-          },
-          "isUtcDate":false,
-          "isCollection":false
-       }
-    ],
-    "order":[
-       {
-          "column":0,
-          "dir":"asc"
-       },
-       {
-          "column":2,
-          "dir":"asc"
-       }
-    ],
-    "start":0,
-    "length":9000,
-    "search":{
-       "value":"",
-       "regex":false
-    }
- }
- `;
-
-const options = {
-	method: 'POST',
-	headers: {
-		'Content-Type': 'application/json',
-		'Content-Length': postData.length
-	},
-	body: postData
-};
+// Exceeding 100 http requests in a minute gives the error
+// `HTTP request quota exceeded! Maximum admitted 100 per Minute. Please wait before refreshing the page.`
+const BATCH_SIZE = 95;
+const BATCH_WAIT_TIME = 60 * 1000;
 
 class Camera {
-	constructor ( cam, url, direction, description ) {
+	constructor ( description, url, location, refreshRate ) {
 		this.description = description.trim();
-		if ( direction.length !== 0 ) {
-			this.direction = standardizeDirection( direction );
-		}
-
-		this.latitude = cam.latitude;
-		this.longitude = cam.longitude;
 		this.url = url;
+		this.latitude = location[0];
+		this.longitude = location[1];
+		this.updateRate = refreshRate;
 		this.encoding = 'JPEG';
 		this.format = 'IMAGE_STREAM';
 	}
 }
 
 async function compile () {
-	const data = await ( await fetch( 'https://az511.gov/List/GetData/Cameras', options ) ).json();
-	const cameras = {};
-	for ( const cam of data.data ) {
-		const county = cam.county ?? 'other';
-		if ( county in cameras === false ) {
-			cameras[county] = [];
+	const data = await ( await fetch( 'https://az511.gov/map/mapIcons/Cameras' ) ).json();
+	const cameras = { other: [] };
+	const promises = [];
+	for ( const cam of data['item2'] ) {
+		if ( promises.length >= BATCH_SIZE ) {
+			await Promise.all( promises );
+			promises.length = 0;
+			await new Promise( res => setTimeout( res, BATCH_WAIT_TIME ) );
 		}
 
-		for ( let i = 0; i < cam.groupedIds.length; i++ ) {
-			cameras[county].push( new Camera( cam, `https://az511.gov/map/Cctv/${cam.groupedIds[i]}`, cam.directionDescriptions[i], cam.description1[i] ) );
-		}
+		promises.push( ( async () => {
+			const html = await ( await fetch( `https://az511.gov/tooltip/Cameras/${cam.itemId}` ) ).text();
+			const { document } = new JSDOM( html ).window;
+			const carousel = document.getElementsByClassName( 'cctvCameraCarousel' );
+			if ( carousel.length === 0 ) {
+				throw new ( `no carousel found for camera ${cam.itemId}, probably ratelimited` );
+			}
+
+			const titles = carousel[0].getElementsByClassName( 'dirDescHeader' );
+			const views = carousel[0].getElementsByClassName( 'carouselCctvImage' );
+			if ( titles.length !== views.length ) {
+				throw new Error( `titles and views don't match in length in ${cam.itemId}` );
+			}
+
+			for ( let i = 0; i < titles.length; i++ ) {
+				const v = views[i];
+
+				cameras['other'].push( new Camera(
+					titles[i].textContent,
+					'https://az511.gov' + v.getAttribute( 'data-lazy' ),
+					cam.location,
+					Number( v.getAttribute( 'data-refresh-rate' ) )
+				) );
+			}
+		})() );
 	}
+
+	await Promise.all( promises );
 
 	return cameras;
 }

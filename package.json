@@ -27,5 +27,8 @@
     "eslint": "^8.55.0",
     "eslint-plugin-mocha": "^10.2.0",
     "mocha": "^10.2.0"
+  },
+  "dependencies": {
+    "jsdom": "^31.0.1"
   }
 }
