@@ -62,4 +62,4 @@ async function compile () {
 	return cameras;
 }
 
-export default [ 'Arizona', compile ];
+export default [ 'US-AZ', compile ];

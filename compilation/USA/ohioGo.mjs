@@ -30,4 +30,4 @@ async function compile ( ) {
 	return cameras;
 }
 
-export default [ 'Ohio', compile ];
+export default [ 'US-OH', compile ];

@@ -30,7 +30,7 @@ async function compile ( ) {
 	return cameras;
 }
 
-export default [ 'Washington', compile ];
+export default [ 'US-WA', compile ];
 
 function convertLongitude ( long3857 ) {
 	const X = 20037508.34;

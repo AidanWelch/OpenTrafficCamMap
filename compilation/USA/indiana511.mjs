@@ -79,4 +79,4 @@ async function compile () {
 	return { other: cameras };
 }
 
-export default [ 'Indiana', compile ];
+export default [ 'US-IN', compile ];

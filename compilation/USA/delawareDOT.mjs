@@ -27,4 +27,4 @@ async function compile () {
 	return cameras;
 }
 
-export default [ 'Delaware', compile ];
+export default [ 'US-DE', compile ];

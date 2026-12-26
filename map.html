@@ -159,6 +159,22 @@
                 L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
                     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
                 }).addTo(map);
+                const usStateNameToCode = {
+                    "Alabama":"US-AL","Alaska":"US-AK","Arizona":"US-AZ","Arkansas":"US-AR","California":"US-CA",
+                    "Colorado":"US-CO","Connecticut":"US-CT","Delaware":"US-DE","District of Columbia":"US-DC",
+                    "Florida":"US-FL","Georgia":"US-GA","Hawaii":"US-HI","Idaho":"US-ID","Illinois":"US-IL",
+                    "Indiana":"US-IN","Iowa":"US-IA","Kansas":"US-KS","Kentucky":"US-KY","Louisiana":"US-LA",
+                    "Maine":"US-ME","Maryland":"US-MD","Massachusetts":"US-MA","Michigan":"US-MI","Minnesota":"US-MN",
+                    "Mississippi":"US-MS","Missouri":"US-MO","Montana":"US-MT","Nebraska":"US-NE","Nevada":"US-NV",
+                    "New Hampshire":"US-NH","New Jersey":"US-NJ","New Mexico":"US-NM","New York":"US-NY",
+                    "North Carolina":"US-NC","North Dakota":"US-ND","Ohio":"US-OH","Oklahoma":"US-OK","Oregon":"US-OR",
+                    "Pennsylvania":"US-PA","Rhode Island":"US-RI","South Carolina":"US-SC","South Dakota":"US-SD",
+                    "Tennessee":"US-TN","Texas":"US-TX","Utah":"US-UT","Vermont":"US-VT","Virginia":"US-VA",
+                    "Washington":"US-WA","West Virginia":"US-WV","Wisconsin":"US-WI","Wyoming":"US-WY","Puerto Rico":"US-PR"
+                };
+                function stateKey(name){
+                    return usStateNameToCode[name] || name;
+                }
                 var counts = new Map();
                 var highest_count = 0;
                 for(var state in cameras){
@@ -172,9 +188,10 @@
                     counts.set(state, count);
                 }
                 function getColor(state){
+                    var key = stateKey(state);
                     var color = 0
-                    if(counts.has(state)){
-                        color = Math.floor((counts.get(state)/highest_count)*155) + 100;
+                    if(counts.has(key)){
+                        color = Math.floor((counts.get(key)/highest_count)*155) + 100;
                     }
                     return `#${color.toString(16)}0000`;
                 }
@@ -222,13 +239,13 @@
                             className: 'text',
                             interactive: true
                         });
-                        tooltip.setContent((counts.get(e.target.feature.properties.name)) ? counts.get(e.target.feature.properties.name) + '' : '');
+                        tooltip.setContent((counts.get(stateKey(e.target.feature.properties.name))) ? counts.get(stateKey(e.target.feature.properties.name)) + '' : '');
                         tooltip.setLatLng(e.target.layer.getBounds().getCenter());
                         tooltip.addTo(map);
                         tooltips.set(e.target.feature.properties.name, tooltip);
                     }
                     tooltip.toggleTooltip();
-                    camera_layer = L.layerGroup(DrawCams(e.target.feature.properties.name));
+                    camera_layer = L.layerGroup(DrawCams(stateKey(e.target.feature.properties.name)));
                     map.addLayer(camera_layer);
                 }
 
@@ -240,7 +257,7 @@
                         className: 'text',
                         interactive: true
                     });
-                    tooltip.setContent((counts.get(feature.properties.name)) ? counts.get(feature.properties.name) + '' : '');
+                    tooltip.setContent((counts.get(stateKey(feature.properties.name))) ? counts.get(stateKey(feature.properties.name)) + '' : '');
                     tooltip.setLatLng(layer.getBounds().getCenter());
                     tooltip.addTo(map);
                     tooltips.set(feature.properties.name, tooltip);

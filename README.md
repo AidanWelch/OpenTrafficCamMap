@@ -18,7 +18,7 @@ Cameras will be stored in cameras/[Alpha-3 Country Code].json with the following
 The list can be compiled to from transport authority provided lists or it can added to manually.
 ```json
 {
-	"[state or standardized administrative region]": {
+	"[ISO 3166-2 subdivision code]": {
 		"[county or standardized regional breakdown, this should not be skipped but if not applicable or unknown use 'other']": [
 			{
 				"description": "[address of camera or best description of location]",
@@ -63,14 +63,9 @@ The compilation folder contains scripts for compiling from sources listed in the
 
 ## State/Administrative Region
 
-The name should be the name defined by one of [OpenStreetMap's administrative regions](https://wiki.openstreetmap.org/wiki/Tag:boundary%3Dadministrative#10_admin_level_values_for_specific_countries),
-the question becomes which administrative level to use.  Often admin level `4`
-makes the most sense, although there are many exceptions, other times the highest
-admin level with an `ISO3166-2` tag makes sense- though there are likely exceptions
-for that too, so instead it is left to the discrection of maintainers which admin
-level to use.  The names however are not, and should consistent follow that admin
-levels defined `name` tags- which can be easily got with the following [OSM
-Overpass query](https://overpass-turbo.eu/s/1NVP):
+States/provinces are keyed by their [ISO 3166-2](https://en.wikipedia.org/wiki/ISO_3166-2) subdivision code (for example, `US-AL` for Alabama).
+
+The administrative level to use is left to the discretion of maintainers. Often admin level `4` makes the most sense, although there are exceptions; other times the highest admin level with an `ISO3166-2` tag makes sense. The ISO 3166-2 codes for a chosen admin level can be found with the following [OSM Overpass query](https://overpass-turbo.eu/s/1NVP):
 
 ```OverpassQL
 [out:json];

@@ -58,4 +58,4 @@ async function compile ( ) {
 	return cameras;
 }
 
-export default [ 'Hawaii', compile ];
+export default [ 'US-HI', compile ];
