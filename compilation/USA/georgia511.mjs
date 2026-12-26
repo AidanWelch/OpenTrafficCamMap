@@ -42,4 +42,4 @@ async function compile ( ) {
 	return cameras;
 }
 
-export default [ 'Georgia', compile ];
+export default [ 'US-GA', compile ];

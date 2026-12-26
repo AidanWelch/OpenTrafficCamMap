@@ -103,4 +103,4 @@ async function compile () {
 	return cameras;
 }
 
-export default [ 'Alaska', compile ];
+export default [ 'US-AK', compile ];

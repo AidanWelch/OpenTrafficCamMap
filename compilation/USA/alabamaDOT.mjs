@@ -32,4 +32,4 @@ async function compile ( fetchinit ) {
 	return cameras;
 }
 
-export default [ 'Alabama', compile ];
+export default [ 'US-AL', compile ];

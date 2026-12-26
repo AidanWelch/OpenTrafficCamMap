@@ -79,4 +79,4 @@ async function compile () {
 	return { other: cameras };
 }
 
-export default [ 'Colorado', compile ];
+export default [ 'US-CO', compile ];

@@ -52,4 +52,4 @@ async function compile () {
 	return cameras;
 }
 
-export default [ 'California', compile ];
+export default [ 'US-CA', compile ];
